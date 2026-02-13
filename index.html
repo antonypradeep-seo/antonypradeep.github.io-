@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day Antony - SEO Expert</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root { --red: #d00000; }
+        body { background-color: #000; color: white; font-family: 'Montserrat', sans-serif; margin: 0; overflow-x: hidden; text-align: center; cursor: pointer; }
+
+        /* Floating Hearts Animation */
+        .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        .heart { position: absolute; color: #ff0000; font-size: 20px; animation: floatUp 5s linear infinite; opacity: 0.7; }
+        @keyframes floatUp { 0% { transform: translateY(110vh); } 100% { transform: translateY(-10vh); } }
+
+        /* Banner */
+        .banner { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1350&auto=format&fit=crop'); background-size: cover; border-bottom: 5px solid var(--red); }
+        h1 { font-size: 3.5em; text-shadow: 0 0 20px var(--red); margin: 0; }
+
+        /* SEO Cards */
+        .seo-grid { padding: 50px 20px; background: #111; }
+        .card { background: #222; padding: 20px; border-radius: 10px; border-left: 5px solid var(--red); margin: 10px auto; max-width: 500px; text-align: left; }
+
+        /* Proposal Section */
+        .proposal { padding: 100px 20px; background: #000; position: relative; min-height: 300px; }
+        .btn-yes { background: var(--red); color: white; padding: 15px 40px; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; margin: 10px; font-size: 1.2em; }
+        .btn-no { background: #444; color: white; padding: 15px 40px; border: none; border-radius: 50px; cursor: pointer; position: absolute; transition: 0.1s; font-size: 1.2em; }
+
+        /* Letter Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 100; padding-top: 50px; }
+        .letter { max-width: 500px; margin: 0 auto; background: #fff; color: #333; padding: 30px; border-radius: 10px; text-align: left; line-height: 1.6; position: relative; }
+        .final-msg { display: none; text-align: center; color: var(--red); font-size: 2em; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body ondblclick="playAudio()">
+
+    <div class="heart-bg" id="heartBox"></div>
+
+    <div class="banner">
+        <h1>Happy Valentine's Day Antony</h1>
+        <p style="font-size: 1.5em; color: #ffcccc;">Expert in SEO | My Forever Rank #1</p>
+        <p style="font-size: 0.8em; color: #888;">(Double click to play song 🎵)</p>
+    </div>
+
+    <div class="seo-grid">
+        <h2 style="color: var(--red);">SEO Specialist's Love Report</h2>
+        <div class="card">"You are the only keyword my heart ever ranks for."</div>
+        <div class="card">"Your love is the strongest backlink building my life’s authority."</div>
+        <div class="card">"My heart has zero bounce rate because you are home."</div>
+        <div class="card">"You have the highest click-through rate in my daily heartbeats."</div>
+        <div class="card">"You are the perfect meta description for my life's story."</div>
+    </div>
+
+    <div class="proposal" id="area">
+        <h2>Antony, Will you be my Valentine?</h2>
+        <button class="btn-yes" onclick="yes()">YES</button>
+        <button class="btn-no" id="noBtn" onmouseover="move()">NO</button>
+    </div>
+
+    <div style="padding-bottom: 50px;">
+        <button class="btn-yes" style="background:white; color:red; border:2px solid red;" onclick="openLetter()">Click the Letter ✉️</button>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="letter">
+            <span style="float:right; cursor:pointer;" onclick="closeLetter()">✖</span>
+            <p>Paaa life la yen una ivolo pudikumnu therila unoda elathaium na rasikuran un kovam un siripu elamy , na una love panrathu ithu elamay thapu nu therium but atha na accept panikuran but ni matum than na nenacha elamy kuduthu iruka Freedom , Care , Love , Proud elam unala kedachi iruku . You are my Universe . Thanks for Coming my life , enaku thonuthu na katura athay love ni katalanu but ok irukatum , una nanny athikama love pannikura itha na unta sonathu ila ivolo nala solama iruka mudila I LOVE U <span style="font-size:30px; cursor:pointer;" onclick="confettiStart()">❤️</span></p>
+            <div id="finalMsg" class="final-msg">💖 I LOVE YOU! 💖</div>
+        </div>
+    </div>
+
+    <audio id="music" loop> <source src="song.mp3" type="audio/mpeg"> </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function createHeart() {
+            const h = document.createElement('div');
+            h.classList.add('heart'); h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('heartBox').appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function playAudio() { document.getElementById('music').play(); }
+        function move() {
+            const b = document.getElementById('noBtn');
+            b.style.left = Math.random() * 80 + '%';
+            b.style.top = Math.random() * 80 + '%';
+        }
+        function yes() { confetti(); alert("I Love You Too! ❤️"); }
+        function openLetter() { document.getElementById('modal').style.display = 'block'; }
+        function closeLetter() { document.getElementById('modal').style.display = 'none'; }
+        function confettiStart() {
+            document.getElementById('finalMsg').style.display = 'block';
+            confetti({ particleCount: 150, spread: 70 });
+        }
+    </script>
+</body>
+</html>
